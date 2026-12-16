@@ -24,10 +24,16 @@ Shader "Custom/Dissolve"
 
     SubShader
     {
-        Tags { "RenderType" = "Transparent" "Queue"="Transparent" "RenderPipeline" = "UniversalPipeline" }
+        Tags { "RenderType" = "Transparent" "Queue" = "Transparent" "RenderPipeline" = "UniversalPipeline" }
 
         Blend SrcAlpha OneMinusSrcAlpha
         Cull Off
+
+        Stencil
+        {
+            Ref 1
+            Comp NotEqual
+        }
 
         Pass
         {
@@ -85,7 +91,7 @@ Shader "Custom/Dissolve"
                 OUT.positionHCS = TransformObjectToHClip(IN.positionOS.xyz);
                 OUT.normalWS = TransformObjectToWorldNormal(IN.normalOS);
                 OUT.uv = TRANSFORM_TEX(IN.uv, _BaseMap);
-                OUT.noiseUV = TRANSFORM_TEX(OUT.uv, _NoiseMap);
+                OUT.noiseUV = TRANSFORM_TEX(IN.uv, _NoiseMap);
                 return OUT;
             }
 
