@@ -2,16 +2,28 @@
 
 # Stencil
 
+Of all the shader techniques we've learned this semester, stencils are what I am least comfortable with. I mostly understand the concept, but have not had much practice with implementing them on my own time. Thus, my shaders using it are fairly similar to what was used in-class, but at least better suited for what I had in mind. Specifically, both the stencil read and write shaders are mostly identical to the examples, but their usage in the scene is unique such that it makes the enemy look magical at a baseline, as materials that write to the stencil buffer are placed inside the enemy mesh and rotate with the camera and with time to give the impression of rotating holes in the enemy's appearance. The only change I made to the write/front shader was to disable culling, as the continuous rotation would often lead to the quads flipping sides. Similarly, the actual stencil operations in the read shader is identical, but was added to the dissolve shader below so it would apply to the enemy. While I wish the shaders were more unique and would provide softer edges visually (which could be done by other means, given the time), this.
+
+<img width="235" height="208" alt="image" src="https://github.com/user-attachments/assets/c3ab11a8-16fb-4268-b1d1-8ed20953f89a" />
+
+
+
 # Culling
 
-# First Choice (Lighting)
-- General shader used for the walls, ground, and characters
-
-* note that I am part colorblind (red-green), so the walls especially may not be representative of the colors shown in the screenshot.
-
-# Second Choice (Dissolve)
-
-I believe a dissolve shader is appropriate for the enemy in the example shown due to its otherworldly appearance. Set in a fantasy world with magic and monsters, having the enemy either partially dissolve as an idle motion or fully dissolve after being defeated would yield an interesting visual experience.
+I believe a dissolve shader is appropriate for the enemy in the example shown due to its otherworldly appearance, and meets the culling expectation due to typically wanting the back faces to not be culled regardless of normals. Set in a fantasy world with magic and monsters, having the enemy either partially dissolve as an idle motion or fully dissolve after being defeated would yield an interesting visual experience. To accomplish this, I made a basic noise texture in Photoshop to determine which areas dissolve at what threshold, sample it in the shader, then use HLSL's clip function to discard pixels with a noise value below zero when subtracted by the dissolve amount. This creates the underlying dissolve functionality, but does not look too polished without an edge color or similar effect. Using the difference between the noise value and dissolve amount calculated previously, we can use it as the input for a step function, using a width parameter for the threshold, to determine how close to zero (clipped) for each pixel to be determined either an edge or regular-colored fragment. I used the smoothstep function here to see if an interpolated step value would look more effective, but left the feathering parameter at zero after realizing it looks worse for this particular use case.
 I did also add the above lighting shader's functionality to this dissolve shader to make sense with the rest of the scene, although all color parameters (base, edge, and shadow) are HDR and, paired with configurable specular and spherical harmonics values/intensities, can even look as if lighting was not implemented if desired (like in the given screenshot, although creature there looks more ethereal rather than a 3D entity).
 
 <img width="770" height="592" alt="image" src="https://github.com/user-attachments/assets/f7d3b07b-6de8-4453-ae05-34d966449820" />
+
+# First Choice (Lighting)
+- General shader used for the walls, ground, and characters
+* note that I am part colorblind (red-green), so the walls especially may not be representative of the colors shown in the screenshot.
+
+# Second Choice (Transparency)
+
+This shader is fairly lacklustre as I was planning to use the dissolve shader here and have something less interesting for the culling requirement, but it still provides important visual elements nonetheless. This shader simply takes a outputs the result of a texture and tint, much like default unlit shaders, but supports transparency in fragments via the alpha channel. This is .
+
+
+# Extras
+
+I also made a transparency shader for the spot shadow under the player, which I believe adds a nice touch. However, it is nothing to write home about in terms of complexity or differing from class lessons. 
