@@ -40,6 +40,7 @@
   <Project Path="Unity.ProBuilder.KdTree.csproj" />
   <Project Path="Unity.ProBuilder.AddOns.Editor.csproj" />
   <Project Path="Unity.CollabProxy.Editor.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Unity.InternalAPIEngineBridge.RenderPipelines.Core.Editor.csproj" />
   <Project Path="Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.csproj" />
   <Project Path="Unity.PathTracing.Editor.csproj" />
@@ -79,6 +80,7 @@
   <Project Path="Unity.ProBuilder.Stl.Player.csproj" />
   <Project Path="Unity.SurfaceCache.Runtime.Player.csproj" />
   <Project Path="Unity.ProBuilder.KdTree.Player.csproj" />
+  <Project Path="Assembly-CSharp.Player.csproj" />
   <Project Path="Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Player.csproj" />
   <Project Path="Unity.InputSystem.TestFramework.Player.csproj" />
   <Project Path="Unity.Profiling.Core.Player.csproj" />
